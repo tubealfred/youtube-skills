@@ -31,7 +31,7 @@ name: example-skill
 description: "Explain what the skill does. Use when these concrete requests should activate it. Do not use for adjacent workflows owned elsewhere."
 version: "2.0.0"
 user-invocable: true
-compatibility: "Requires a TubeAlfred MCP connection or a youtube.read REST key. No extra runtime or dependency."
+compatibility: "Requires a TubeAlfred MCP connection, TubeAlfred OpenClaw tools, or a host-configured REST client."
 metadata: {"openclaw":{"emoji":"▶️","homepage":"https://tubealfred.com"},"hermes":{"tags":["youtube","video"],"category":"media"}}
 ---
 ```
