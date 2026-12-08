@@ -32,7 +32,7 @@ description: "Explain what the skill does. Use when these concrete requests shou
 version: "2.0.0"
 user-invocable: true
 compatibility: "Requires a TubeAlfred MCP connection or a youtube.read REST key. No extra runtime or dependency."
-metadata: {"openclaw":{"emoji":"▶️","requires":{"env":["TUBEALFRED_API_KEY"]},"primaryEnv":"TUBEALFRED_API_KEY","homepage":"https://tubealfred.com"},"hermes":{"tags":["youtube","video"],"category":"media"}}
+metadata: {"openclaw":{"emoji":"▶️","homepage":"https://tubealfred.com"},"hermes":{"tags":["youtube","video"],"category":"media"}}
 ---
 ```
 
@@ -40,7 +40,7 @@ Names use lowercase letters, digits, and hyphens and must match the directory. D
 
 `version` is the catalog version, not a per-skill one: every skill carries the same value and it must match `VERSION` at the repository root. Bump both together, in one commit, whenever skill behavior changes — an installed copy has no other way to reveal that it is stale.
 
-`metadata` is a single-line JSON object read by hosts that do not use `agents/openai.yaml`. `openclaw` supplies the launcher emoji and the required environment variable; `hermes` supplies discovery tags (always including `youtube`) and a category of `media`, `research`, or `analysis`. Codex metadata stays in `agents/openai.yaml`.
+`metadata` is a single-line JSON object read by hosts that do not use `agents/openai.yaml`. `openclaw` supplies the launcher emoji and homepage; `hermes` supplies discovery tags (always including `youtube`) and a category of `media`, `research`, or `analysis`. Codex metadata stays in `agents/openai.yaml`.
 
 Add `skills/<name>/agents/openai.yaml`:
 
