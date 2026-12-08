@@ -34,8 +34,7 @@ class SkillValidationTests(unittest.TestCase):
         self.tempdir.cleanup()
 
     HOST_METADATA = (
-        '{"openclaw":{"emoji":"▶️","requires":{"env":["TUBEALFRED_API_KEY"]},'
-        '"primaryEnv":"TUBEALFRED_API_KEY","homepage":"https://tubealfred.com"},'
+        '{"openclaw":{"emoji":"▶️","homepage":"https://tubealfred.com"},'
         '"hermes":{"tags":["youtube","video"],"category":"media"}}'
     )
 
@@ -241,12 +240,21 @@ class SkillValidationTests(unittest.TestCase):
     def test_rejects_malformed_host_metadata(self) -> None:
         self.write_skill(
             "# Example\n\nCall `youtube_video_get`.\n",
-            host_metadata='{"openclaw":{"emoji":"▶️"},"hermes":{"tags":[],"category":"nope"}}',
+            host_metadata='{"openclaw":{"emoji":""},"hermes":{"tags":[],"category":"nope"}}',
         )
         message = "\n".join(self.errors())
-        self.assertIn("metadata.openclaw.primaryEnv", message)
+        self.assertIn("metadata.openclaw.emoji", message)
         self.assertIn("metadata.hermes.tags must be a non-empty list", message)
         self.assertIn("metadata.hermes.category must be one of", message)
+
+    def test_rejects_openclaw_environment_requirements(self) -> None:
+        metadata = json.loads(self.HOST_METADATA)
+        metadata["openclaw"]["requires"] = {"env": ["EXAMPLE_TOKEN"]}
+        self.write_skill(
+            "# Example\n\nCall `youtube_video_get`.\n",
+            host_metadata=json.dumps(metadata),
+        )
+        self.assertIn("metadata.openclaw supports only emoji and homepage", "\n".join(self.errors()))
 
     def test_rejects_committed_api_key_shape(self) -> None:
         self.write_skill("# Example\n\nCall `youtube_video_get`.\n")
