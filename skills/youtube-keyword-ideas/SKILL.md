@@ -1,7 +1,7 @@
 ---
 name: youtube-keyword-ideas
 description: "Generate and evaluate YouTube query ideas using autocomplete suggestions and current search-result patterns. Use for query expansion, search-intent clustering, title concepts, or evidence-based content ideation. Do not claim keyword search volume, ranking difficulty, or demand forecasts because TubeAlfred suggestions and search results do not expose those metrics."
-version: "2.0.4"
+version: "2.0.5"
 user-invocable: true
 compatibility: "Requires a TubeAlfred MCP connection, TubeAlfred OpenClaw tools, or a host-configured REST client."
 metadata: {"openclaw":{"emoji":"🔑","homepage":"https://tubealfred.com"},"hermes":{"tags":["youtube","keywords","seo","ideation"],"category":"research"}}

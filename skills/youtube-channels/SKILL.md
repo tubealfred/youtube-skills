@@ -1,7 +1,7 @@
 ---
 name: youtube-channels
 description: "Fetch a YouTube channel profile and factual tab inventories for videos, live streams, Shorts, playlists, or community posts. Use for channel identity, public counts, links, recent-item listings, or structured channel exports. Do not use for strategic channel audits, competitor comparisons, audience sentiment, content-gap claims, or conclusions requiring transcripts or comments."
-version: "2.0.4"
+version: "2.0.5"
 user-invocable: true
 compatibility: "Requires a TubeAlfred MCP connection, TubeAlfred OpenClaw tools, or a host-configured REST client."
 metadata: {"openclaw":{"emoji":"📺","homepage":"https://tubealfred.com"},"hermes":{"tags":["youtube","channel","creator","uploads"],"category":"media"}}

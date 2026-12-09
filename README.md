@@ -14,6 +14,8 @@ Fifteen focused Agent Skills turn TubeAlfred's read-only YouTube data into artif
 
 ## Install
 
+The Claude Directory package is in [`claude-directory/`](claude-directory/README.md). To load it from a local checkout, use `claude --plugin-dir ./claude-directory`.
+
 Install one skill for the job. Focused installs reduce trigger collisions and context use:
 
 ```bash

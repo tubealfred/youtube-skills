@@ -1,7 +1,7 @@
 ---
 name: youtube-comments
 description: "Fetch and export public YouTube comments or selected reply threads with IDs, authorship flags, engagement fields, timestamps, and pagination provenance. Use for a structured comment dataset, exact comment/reply records, creator-reply checks, or filtering an export. Do not use for sentiment analysis, lead scoring, audience personas, private-contact discovery, or broad video/channel metadata."
-version: "2.0.4"
+version: "2.0.5"
 user-invocable: true
 compatibility: "Requires a TubeAlfred MCP connection, TubeAlfred OpenClaw tools, or a host-configured REST client."
 metadata: {"openclaw":{"emoji":"💬","homepage":"https://tubealfred.com"},"hermes":{"tags":["youtube","comments","replies","export"],"category":"research"}}

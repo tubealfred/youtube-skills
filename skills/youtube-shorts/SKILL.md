@@ -1,7 +1,7 @@
 ---
 name: youtube-shorts
 description: "Analyze a channel's YouTube Shorts inventory, spoken opening hooks, recurring topics, packaging, and relationship to long-form videos. Use when the user wants Shorts strategy or a Shorts-versus-long-form comparison. Do not claim visual hooks without frames, spoken hooks without selected transcripts, or causal performance lift from raw view counts."
-version: "2.0.4"
+version: "2.0.5"
 user-invocable: true
 compatibility: "Requires a TubeAlfred MCP connection, TubeAlfred OpenClaw tools, or a host-configured REST client."
 metadata: {"openclaw":{"emoji":"⚡","homepage":"https://tubealfred.com"},"hermes":{"tags":["youtube","shorts","short-form","hooks"],"category":"research"}}

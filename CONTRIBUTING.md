@@ -99,6 +99,16 @@ If a tool or parameter disappeared, update affected skill workflows in the same 
 
 ## Validate
 
+Regenerate the Claude Directory package after changes to the shared skills, their Markdown references, or the Claude plugin manifest:
+
+```bash
+python3 scripts/build_claude_directory.py
+python3 scripts/build_claude_directory.py --check
+claude plugin validate --profile directory --strict claude-directory
+```
+
+Use `claude-directory` as the plugin folder in Anthropic's submission portal. The shared files at the repository root are the sources for this package.
+
 ```bash
 python3 -m py_compile scripts/*.py
 python3 -m unittest discover -s tests -v

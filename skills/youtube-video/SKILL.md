@@ -1,7 +1,7 @@
 ---
 name: youtube-video
 description: "Fetch and explain metadata for one identified YouTube video: title, description, counts, duration, publish date, channel, keywords, category, chapters, live status, and related-video records. Use for a single-video metadata snapshot or field export. Do not use when the answer depends on spoken content, comments or sentiment, channel-wide history, playlist membership, or visual thumbnail critique."
-version: "2.0.4"
+version: "2.0.5"
 user-invocable: true
 compatibility: "Requires a TubeAlfred MCP connection, TubeAlfred OpenClaw tools, or a host-configured REST client."
 metadata: {"openclaw":{"emoji":"▶️","homepage":"https://tubealfred.com"},"hermes":{"tags":["youtube","video","metadata","stats"],"category":"media"}}
