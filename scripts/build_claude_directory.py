@@ -3,12 +3,16 @@
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = ROOT / "claude-directory"
-PLAIN_FIELD = re.compile(r'(?:name: [a-z0-9-]+|user-invocable: true|(?:description|version|compatibility): "(?:[^"\\]|\\.)+")')
+PLAIN_FIELD = re.compile(
+    r'(?:name: [a-z0-9-]+|user-invocable: (?:true|false)|'
+    r'(?:description|version|compatibility): "(?:[^"\\]|\\.)+")'
+)
 
 
 def directory_skill(source: str) -> bytes:
@@ -17,7 +21,11 @@ def directory_skill(source: str) -> bytes:
     if opening or sum(line.startswith("metadata: ") for line in lines) != 1:
         raise ValueError("Expected skill frontmatter with a standalone host metadata line")
     portable = [line for line in lines if not line.startswith("metadata: ")]
-    if any(not PLAIN_FIELD.fullmatch(line) for line in portable):
+    if any(
+        any(ord(character) < 32 or ord(character) == 127 for character in line)
+        or not PLAIN_FIELD.fullmatch(line)
+        for line in portable
+    ):
         raise ValueError("Claude Directory skill frontmatter must use plain key-value lines")
     return ("---\n" + "\n".join(portable) + "\n---\n" + body).encode("utf-8")
 
@@ -31,6 +39,11 @@ def main() -> int:
         PACKAGE / name: (ROOT / name).read_bytes()
         for name in (".claude-plugin/plugin.json", ".claude-plugin/icon.png", ".mcp.json", "LICENSE")
     }
+    version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
+    manifest = json.loads(files[PACKAGE / ".claude-plugin/plugin.json"])
+    if manifest.get("version") != version:
+        parser.error("The Claude manifest and VERSION must match")
+
     for source in sorted((ROOT / "skills").glob("*/SKILL.md")):
         files[PACKAGE / source.relative_to(ROOT)] = directory_skill(source.read_text(encoding="utf-8"))
         for reference in sorted((source.parent / "references").rglob("*.md")):
@@ -42,7 +55,7 @@ def main() -> int:
     unexpected = actual - expected
     if unexpected:
         parser.error("Remove unexpected package files: " + ", ".join(str(path.relative_to(PACKAGE)) for path in sorted(unexpected)))
-    if not readme.is_file():
+    if readme.is_symlink() or not readme.is_file():
         parser.error("The Claude Directory package needs README.md")
 
     if args.check:
@@ -56,7 +69,18 @@ def main() -> int:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(data)
 
-    text_size = sum(path.stat().st_size for path in expected if path.suffix != ".png")
+    text_size = 0
+    for path in expected:
+        if path.suffix == ".png":
+            continue
+        data = path.read_bytes()
+        try:
+            data.decode("utf-8")
+        except UnicodeDecodeError:
+            parser.error(f"Expected UTF-8 text: {path.relative_to(PACKAGE)}")
+        if b"\x00" in data or data.startswith(b"#!"):
+            parser.error(f"Expected a non-executable text file: {path.relative_to(PACKAGE)}")
+        text_size += len(data)
     if text_size > 500 * 1024:
         parser.error("The Claude Directory package exceeds the 500 KiB non-image limit")
     print(f"Claude Directory package: {len(expected)} files, {text_size} non-image bytes")
