@@ -1,7 +1,7 @@
 ---
 name: youtube-community
 description: "Fetch and summarize a YouTube channel's public Community-tab posts, including post text, returned author fields, relative publish time, like/comment counts, attachments, and bounded pagination. Use for announcements, recurring post topics, calls to action, or a structured community-post inventory. Do not use for comment text, guaranteed poll results, audience sentiment, channel-wide audits, or video performance analysis."
-version: "2.0.4"
+version: "2.0.5"
 user-invocable: true
 compatibility: "Requires a TubeAlfred MCP connection, TubeAlfred OpenClaw tools, or a host-configured REST client."
 metadata: {"openclaw":{"emoji":"📣","homepage":"https://tubealfred.com"},"hermes":{"tags":["youtube","community","posts","announcements"],"category":"research"}}

@@ -1,7 +1,7 @@
 ---
 name: youtube-comment-leads
 description: "Find publicly stated buying intent, urgent pain, product-fit questions, alternative requests, and switching signals in a defined sample of YouTube comments. Use when the user has an ethical ICP and wants evidence-ranked opportunity signals or helpful reply angles. Do not infer private contact data, sensitive traits, or readiness to buy, and do not use for bulk unsolicited outreach or general sentiment analysis."
-version: "2.0.4"
+version: "2.0.5"
 user-invocable: true
 compatibility: "Requires a TubeAlfred MCP connection, TubeAlfred OpenClaw tools, or a host-configured REST client."
 metadata: {"openclaw":{"emoji":"🎯","homepage":"https://tubealfred.com"},"hermes":{"tags":["youtube","leads","intent","comments"],"category":"research"}}

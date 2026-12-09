@@ -1,7 +1,7 @@
 ---
 name: youtube-seo-audit
 description: "Audit one public YouTube video's metadata, spoken-topic alignment, search-result context, and optional audience feedback, then produce evidence-ranked improvements. Use for a single-video SEO or discoverability audit. Do not use for channel-wide strategy, raw metadata retrieval, guaranteed ranking predictions, or visual thumbnail critique unless pixels are actually inspected."
-version: "2.0.4"
+version: "2.0.5"
 user-invocable: true
 compatibility: "Requires a TubeAlfred MCP connection, TubeAlfred OpenClaw tools, or a host-configured REST client."
 metadata: {"openclaw":{"emoji":"🔍","homepage":"https://tubealfred.com"},"hermes":{"tags":["youtube","seo","discoverability","audit"],"category":"analysis"}}

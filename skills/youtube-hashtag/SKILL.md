@@ -1,7 +1,7 @@
 ---
 name: youtube-hashtag
 description: "Fetch and inspect YouTube search results for one explicit hashtag, with bounded pagination, result-type inventories, sample-level ranking, and title/description theme mapping. Use when the user asks what appears under a hashtag such as #fitness or wants its returned videos, Shorts, channels, playlists, shelves, or live results. Do not use for autocomplete keywords, general search queries, global trending claims, transcripts, comments, or SEO audits."
-version: "2.0.4"
+version: "2.0.5"
 user-invocable: true
 compatibility: "Requires a TubeAlfred MCP connection, TubeAlfred OpenClaw tools, or a host-configured REST client."
 metadata: {"openclaw":{"emoji":"#️⃣","homepage":"https://tubealfred.com"},"hermes":{"tags":["youtube","hashtag","discovery","trends"],"category":"research"}}

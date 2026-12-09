@@ -1,7 +1,7 @@
 ---
 name: youtube-full
 description: "Coordinate broad TubeAlfred research that explicitly combines at least three YouTube resource families, such as videos, transcripts, channels, comments, playlists, search, or trends. Use for comprehensive cross-resource investigations or when the user explicitly invokes youtube-full. Do not use for a single transcript, video, comment export, channel lookup, SEO audit, or other focused task covered by a narrower skill."
-version: "2.0.4"
+version: "2.0.5"
 user-invocable: true
 compatibility: "Requires a TubeAlfred MCP connection, TubeAlfred OpenClaw tools, or a host-configured REST client."
 metadata: {"openclaw":{"emoji":"🎬","homepage":"https://tubealfred.com"},"hermes":{"tags":["youtube","research","transcripts","channels","comments"],"category":"research"}}

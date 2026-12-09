@@ -26,6 +26,8 @@ jobs:
         run: python3 -m unittest discover -s tests -v
       - name: Validate skills and references
         run: python3 scripts/validate_skills.py
+      - name: Verify the Claude Directory package
+        run: python3 scripts/build_claude_directory.py --check
 
   official-contract:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'

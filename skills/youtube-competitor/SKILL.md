@@ -1,7 +1,7 @@
 ---
 name: youtube-competitor
 description: "Compare two or more YouTube channels or creators across positioning, sampled topics, formats, publishing cadence, and evidence-backed content opportunities. Use for competitor benchmarking or multi-channel market mapping. Do not use for a single-channel audit, and do not claim audience demand unless comments, search, autocomplete, or other demand evidence was actually collected."
-version: "2.0.4"
+version: "2.0.5"
 user-invocable: true
 compatibility: "Requires a TubeAlfred MCP connection, TubeAlfred OpenClaw tools, or a host-configured REST client."
 metadata: {"openclaw":{"emoji":"⚖️","homepage":"https://tubealfred.com"},"hermes":{"tags":["youtube","competitor","benchmarking","market"],"category":"analysis"}}

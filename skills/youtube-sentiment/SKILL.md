@@ -1,7 +1,7 @@
 ---
 name: youtube-sentiment
 description: "Analyze sentiment, intent, recurring themes, objections, praise, questions, and requests in a defined sample of YouTube comments or replies. Use when the user wants qualitative voice-of-customer findings rather than a raw comment export or lead list. Do not use for transcript sentiment, comment scraping only, or identifying sales prospects."
-version: "2.0.4"
+version: "2.0.5"
 user-invocable: true
 compatibility: "Requires a TubeAlfred MCP connection, TubeAlfred OpenClaw tools, or a host-configured REST client."
 metadata: {"openclaw":{"emoji":"🎭","homepage":"https://tubealfred.com"},"hermes":{"tags":["youtube","sentiment","audience","voice-of-customer"],"category":"research"}}

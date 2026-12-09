@@ -1,7 +1,7 @@
 ---
 name: youtube-playlist
 description: "Fetch a YouTube playlist's metadata and ordered video membership, including first-page previews, bounded pagination, exhaustive exports, duration totals, and duplicate checks. Use when the user supplies or asks about one playlist, course, series, or collection. Do not use to list a channel's playlists, summarize spoken video content, analyze comments, or infer channel strategy."
-version: "2.0.4"
+version: "2.0.5"
 user-invocable: true
 compatibility: "Requires a TubeAlfred MCP connection, TubeAlfred OpenClaw tools, or a host-configured REST client."
 metadata: {"openclaw":{"emoji":"🎞️","homepage":"https://tubealfred.com"},"hermes":{"tags":["youtube","playlist","series","course"],"category":"media"}}

@@ -99,6 +99,25 @@ If a tool or parameter disappeared, update affected skill workflows in the same 
 
 ## Validate
 
+Regenerate the Claude Directory package after changes to the shared skills, their Markdown references, or the Claude plugin manifest:
+
+```bash
+python3 scripts/build_claude_directory.py
+python3 scripts/build_claude_directory.py --check
+claude plugin validate --profile directory --strict claude-directory
+```
+
+The published Claude Directory listing tracks the repository root. In the portal, set **Settings → Origin** to the `claude-directory-release` branch and keep the existing folder. That branch's root contains the vetted package. For a new listing that can choose a folder, use `claude-directory` on `main`.
+
+For subsequent releases, create a commit from the merged package tree and advance the release branch with a normal fast-forward push:
+
+```bash
+git fetch origin main claude-directory-release
+package_tree=$(git rev-parse 'origin/main:claude-directory')
+release_commit=$(git commit-tree "$package_tree" -p origin/claude-directory-release -m "Release Claude Directory package")
+git push origin "$release_commit:refs/heads/claude-directory-release"
+```
+
 ```bash
 python3 -m py_compile scripts/*.py
 python3 -m unittest discover -s tests -v
