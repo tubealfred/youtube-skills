@@ -309,7 +309,9 @@
           "name": "count",
           "in": "query",
           "required": false,
-          "type": "integer"
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
         },
         {
           "name": "sort",
@@ -353,7 +355,9 @@
           "name": "count",
           "in": "body",
           "required": false,
-          "type": "integer"
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
         }
       ]
     },
@@ -473,7 +477,9 @@
           "name": "count",
           "in": "query",
           "required": false,
-          "type": "integer"
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
         },
         {
           "name": "sort",
@@ -529,7 +535,9 @@
           "name": "count",
           "in": "body",
           "required": false,
-          "type": "integer"
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
         }
       ]
     },

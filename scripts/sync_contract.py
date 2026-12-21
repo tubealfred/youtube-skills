@@ -52,7 +52,7 @@ def _parameter(
     }
     if schema.get("enum"):
         result["enum"] = schema["enum"]
-    for key in ("minItems", "maxItems"):
+    for key in ("minItems", "maxItems", "minimum", "maximum"):
         if key in schema:
             result[key] = schema[key]
     return result
@@ -115,6 +115,8 @@ def _parameter_summary(tool: dict[str, Any], required: bool) -> str:
         if parameter["required"] is not required:
             continue
         value = f"`{parameter['name']}` ({parameter['in']})"
+        if "minimum" in parameter and "maximum" in parameter:
+            value += f" {parameter['minimum']}–{parameter['maximum']}"
         if parameter.get("enum"):
             value += ": " + ", ".join(f"`{item}`" for item in parameter["enum"])
         values.append(value)
@@ -150,7 +152,7 @@ def render_catalog(contract: dict[str, Any]) -> str:
             "",
             "## Spend and recovery rules",
             "",
-            "- Empty transcript and comment results are not charged. Non-empty comment and reply calls have a 100-comment minimum and cost at least 5 credits per call. Obtain explicit user approval for the estimated call count and minimum spend before the first such call and before adding pages or reply threads.",
+            "- Unavailable captions and empty comment or reply results are free. Each nonempty comment or reply page costs at least 5 credits. State the scope and cost and obtain explicit user approval before each call, including retries.",
             "- Batch calls charge only successfully resolved items. Preserve per-item errors and report credit-limited items from partial results instead of retrying them automatically.",
             "- A continuation page is a separate billed call. Stop at the user-approved page limit.",
             "- On `402`, do not make another paid call. Report required and available credits from the response and use only already-fetched data.",

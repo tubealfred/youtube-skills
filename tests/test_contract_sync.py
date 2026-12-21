@@ -50,12 +50,23 @@ class ContractSyncTests(unittest.TestCase):
                         "required": True,
                         "schema": {"type": "string"},
                     },
+                    {
+                        "name": "count",
+                        "in": "body",
+                        "required": False,
+                        "schema": {"type": "integer", "minimum": 1, "maximum": 100},
+                    },
                 ],
             }],
         }
         contract = extract_contract(manifest, "2026-07-15")
         self.assertEqual(1, contract["tool_count"])
         parameters = contract["tools"][0]["parameters"]
+        self.assertIn(
+            {"name": "count", "in": "body", "required": False, "type": "integer",
+             "minimum": 1, "maximum": 100},
+            parameters,
+        )
         self.assertIn(
             {"name": "thing_id", "in": "path", "required": True, "type": "string"},
             parameters,

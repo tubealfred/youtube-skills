@@ -14,7 +14,7 @@ Fifteen focused Agent Skills turn TubeAlfred's read-only YouTube data into artif
 
 ## Install
 
-The Claude Directory package is in [`claude-directory/`](claude-directory/README.md). To load it from a local checkout, use `claude --plugin-dir ./claude-directory`.
+The [Claude Directory package](claude-directory/README.md) uses the TubeAlfred connection in Claude with OAuth. If a required tool is missing, the skill stops the lookup. To load the package from a local checkout, use `claude --plugin-dir ./claude-directory`. The standalone skills below also support other hosts.
 
 Install one skill for the job. Focused installs reduce trigger collisions and context use:
 
@@ -120,6 +120,8 @@ Use the tool name OpenClaw exposes. For example, if the transcript skill lists `
 
 ### REST-only hosts
 
+This setup applies to the standalone skills. The Claude Directory package has no REST fallback.
+
 Configure your HTTP client or host HTTP tool for `https://api.tubealfred.com` with a TubeAlfred key scoped to `youtube.read`. Set its authentication to bearer token or the `X-API-Key` header through the client’s credential settings. If the client is available as an agent tool, the skill passes the request and the client applies authentication. Otherwise, run the request in your client and share the response with credentials removed. The example below uses a placeholder.
 
 ```http
@@ -214,7 +216,7 @@ Install `youtube-transcript` and ask: *"Summarize this video with timestamps: [U
 
 ### Do I need a Google YouTube Data API key?
 
-No. TubeAlfred is a hosted REST API and MCP server; there is no Google Cloud project, quota, or OAuth consent screen to configure. You need a TubeAlfred key with `youtube.read`, or an MCP connection.
+No. You sign in to TubeAlfred. Some operations, including caption discovery, can use undocumented YouTube interfaces outside the public YouTube Data API. If you need data exclusively from the official YouTube Data API, TubeAlfred cannot guarantee that source.
 
 ### Why do comment requests ask for confirmation every time?
 
@@ -234,7 +236,7 @@ Free accounts start with 50 credits and reset to 50 each month on their signup a
 
 ### Can I use REST instead of MCP?
 
-Yes. Every skill lists a REST fallback beside each MCP tool, against `https://api.tubealfred.com` with `X-API-Key` or `Authorization: Bearer`. Follow the [REST-only setup](#rest-only-hosts) to configure a client.
+The standalone skills support [REST-only hosts](#rest-only-hosts). The Claude Directory bundle uses the declared TubeAlfred connection only.
 
 ### How do I know a skill is current?
 

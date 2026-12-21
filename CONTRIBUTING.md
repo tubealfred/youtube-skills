@@ -99,7 +99,7 @@ If a tool or parameter disappeared, update affected skill workflows in the same 
 
 ## Validate
 
-Regenerate the Claude Directory package after changes to the shared skills, their Markdown references, or the Claude plugin manifest:
+Regenerate the Claude Directory package after changes to the shared skills, the pinned contract, the builder or the Claude plugin manifest. Keep REST instructions in the shared access block and the REST column of the interface table. The builder supplies Claude-specific access and error handling, keeps only tool names, inputs and costs in those tables, and generates Claude's tool catalog from the local contract. Edit the package README directly when the connection, data source or behavior changes.
 
 ```bash
 python3 scripts/build_claude_directory.py
@@ -107,7 +107,7 @@ python3 scripts/build_claude_directory.py --check
 claude plugin validate --profile directory --strict claude-directory
 ```
 
-The published Claude Directory listing tracks the repository root. In the portal, set **Settings → Origin** to the `claude-directory-release` branch and keep the existing folder. That branch's root contains the vetted package. For a new listing that can choose a folder, use `claude-directory` on `main`.
+The Claude Directory release branch places the contents of `claude-directory/` at the repository root. The same package on `main` is in the `claude-directory` subfolder. Check the branch and plugin path together in **Settings → Source**. The root of `main` includes the standalone skills and developer files.
 
 For subsequent releases, create a commit from the merged package tree and advance the release branch with a normal fast-forward push:
 
