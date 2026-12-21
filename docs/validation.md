@@ -15,6 +15,12 @@
 
 `python3 -m unittest discover -s tests -v` exercises contract extraction, known validator failure cases, and the golden-output fixtures below. `python3 scripts/sync_contract.py --check` fetches the official versioned operation manifest and fails when the generated contract or catalog would differ.
 
+## Claude Directory package
+
+`python3 scripts/build_claude_directory.py --check` compares the packaged files with their local sources. The unit tests also check the declared connection, the absence of alternate transports in the skills, the tool signatures and prices, and the bounds on comment and reply requests. Use `claude plugin validate --profile directory --strict claude-directory` for local checks against the Claude plugin format.
+
+The plugin manifest lists the sign-in host and the read-only tool host in [`network.hosts`](https://code.claude.com/docs/en/plugins/manifest-reference). Claude Code 2.1.328 and later can show these declarations. They document the hosts without restricting network traffic. Local checks cannot establish rights to upstream data, verify domain ownership with Anthropic or predict a hosted policy decision.
+
 ## Checking a produced artifact
 
 Structural validation cannot tell whether following a skill produced an honest artifact. `scripts/check_output.py` works from the other end — give it a skill's output and the responses it was built from:
